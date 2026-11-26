@@ -1,77 +1,522 @@
-<html>
-    <head>
-        <style>
-            h1 {
-              font-size: 25px;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Y. Liang — Personal Webpage</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });"></script>
+ 
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            babyblue: {
+              DEFAULT: '#BFE3F7',
+              light: '#D7EEFA',
+              dark: '#96CDEC',
             }
-            
-            h2 {
-              font-size: 20px;
-            }
-            
-            p {
-              font-size: 16px;
-            }
-            </style>
-
-<title>Y. Liang's Home Page</title>
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
+<body class="bg-[#BFE3F7] text-slate-800 font-sans antialiased min-h-screen flex flex-col items-center px-4 sm:px-6">
 
-    <table style="width: 60%">
-        <colgroup>
-           <col span="1" style="width: 35%;">
-           <col span="1" style="width: 65%;">
-        </colgroup>
-        
-        
-        
-        <!-- Put <thead>, <tbody>, and <tr>'s here! -->
-        <tbody>
-            <tr>
-                <td><img src="pic_web.jpg" width="200"></td>
-                <td>
-                    <h2>Y. Liang</h2>
-                    {firstname}.{lastname}@connect.ust.hk
-                    <p>
-                    I am currently a PhD student at HKUST, advised by <a href="https://www.cse.ust.hk/~yike/">Prof. Ke Yi</a>.
-                 </p><p>
-                    I received my BMath from the University of Waterloo, my MSc Financial Mathematics and MSc Computer Science from McMaster University.
-                </p></td>
-            </tr>
-        </tbody>
-    </table>
+  <!-- Centered Vertical Strip Wrapper (Spans minimum full viewport height) -->
+  <div class="w-full max-w-4xl min-h-screen flex flex-col py-6 sm:py-8">
 
-    <table style="width: 80%">
-        <colgroup>
-            <col span="1" style="width: 100%;">
-        </colgroup>   
-        <tbody>
-            <tr><td>
-<p><font size="+1"><b>Peer-reviewed Publications:</b></font><br>
-    <u>Conference:</u><br>
-<strong>Liang Y</strong>, Yi K. Smooth Sensitivity for Geo-Privacy. CCS '24 [<a href="https://arxiv.org/abs/2405.06307">pdf</a> | <a href="https://github.com/hkustDB/SmoothGP">code</a>]<br>
-<strong>Liang Y</strong>, Yi K. Concentrated Geo-Privacy. CCS '23 [<a href="https://arxiv.org/abs/2305.19756">pdf</a> | <a href="https://github.com/hkustDB/ConcentratedGeoPrivacy">code</a>]<br>
-Dong W, <strong>Liang Y</strong>, Yi K. Differentially Private Covariance Revisited. NeurIPS '22 [<a href="https://arxiv.org/abs/2205.14324">pdf</a> | <a href="https://github.com/hkustDB/PrivateCovariance">code</a> | <a href="https://neurips.cc/virtual/2022/poster/54672">video</a>]<br>
-Huang Z, <strong>Liang Y</strong>, Yi K. Instance-optimal mean estimation under differential privacy. NeurIPS '21 [<a href="https://arxiv.org/abs/2106.00463">pdf</a> | <a href="https://github.com/hkustDB/PrivateMean">code</a>]<br>
-    <u>Workshop:</u><br>
-    <strong>Liang Y</strong>, Samavi R. Towards Robust Deep Learning with Ensemble Networks and Noisy Layers. (2021) AAAI RSEML Workshop [master's work]<br>
-    <u>Journal:</u><br>
-    <strong>Liang Y</strong>, Samavi R. Optimization-based Anonymity Algorithms. Computers & Security (2020) [master's work]
-</p>
+    <!-- 1. Detached Top Menu Ribbon Box -->
+    <header class="bg-white rounded shadow-sm border border-sky-200/70 px-4 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="text-sm font-semibold text-slate-800 leading-tight">Y. Liang</div>
+          <a href="https://scholar.google.com/citations?user=d-AqwwgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-700 hover:underline">Google Scholar
+</a>
+        </div>
+      <!-- </a> -->
 
-<p><font size="+1">
-<b>Academic Service:</b></font><br>
-Reviewer for ICML 2023, NeurIPS 2023, ICML 2024, AAAI 2025 </p>
+      <!-- Four Navigation Options -->
+      <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <a href="#main" data-route="main"
+           class="nav-link px-3.5 py-2 rounded text-sm font-medium transition-all duration-150 cursor-pointer">
+          Main
+        </a>
+        <a href="#about" data-route="about"
+           class="nav-link px-3.5 py-2 rounded text-sm font-medium transition-all duration-150 cursor-pointer">
+          About Me
+        </a>
+        <a href="#publications" data-route="publications"
+           class="nav-link px-3.5 py-2 rounded text-sm font-medium transition-all duration-150 cursor-pointer">
+          Publications
+        </a>
+        <a href="#contact" data-route="contact"
+           class="nav-link px-3.5 py-2 rounded text-sm font-medium transition-all duration-150 cursor-pointer">
+          Contact
+        </a>
+      </nav>
+    </header>
 
-<p><font size="+1"><b>Professional Experience:</b></font><br>
+    <!-- Clear Vertical Gap showing the baby blue background -->
+    <div class="h-5 sm:h-6 shrink-0" aria-hidden="true"></div>
+
+    <!-- 2. Main White Content Strip (Grows to fill remaining vertical space) -->
+    <main id="content-strip" class="flex-1 bg-white rounded shadow-sm border border-sky-200/70 p-6 sm:p-10 flex flex-col justify-between transition-opacity duration-200">
+      
+      <!-- Dynamic Page Container -->
+      <div id="page-container">
+
+        <!-- ==================== PAGE 1: MAIN ==================== -->
+        <section id="view-main" class="page-view space-y-8">
+          <!-- Hero / Intro -->
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-6 pb-8 border-b border-slate-100">
+            <img
+              src="./IMG_7069.jpg"
+              onerror="this.onerror=null;this.src='https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=d-AqwwgAAAAJ&citpid=16';"
+              alt="Portrait of Y. Liang"
+              class="w-44 h-44 sm:w-52 sm:h-52 rounded object-cover border border-sky-100 shadow-sm shrink-0"
+            />
+            <div class="space-y-2.5">
+              <!-- <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-sm bg-sky-50 text-sky-700 text-xs font-medium">
+                <span class="w-1.5 h-1.5 rounded-sm bg-sky-500"></span>
+                Department of Computer Science
+              </div> -->
+              <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                Welcome to my personal webpage
+              </h1>
+              <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+              I am currently a postdoctoral fellow in the Department of Computer Science at the University of Toronto, working with <a href="https://www.cs.toronto.edu/~anikolov/" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline">Aleksandar Nikolov (Sasho)
+</a>.
+<br>
+<br>
+              I received my PhD in Computer Science from HKUST, where  I was advised by <a href="https://www.cse.ust.hk/~yike/" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline">Ke Yi
+</a>.
+              </p>
+<br>
+              <span class="font-medium text-slate-800 underline">I am on the job market, please reach out!</span>
+              <div class="pt-1 flex flex-wrap gap-3 text-xs sm:text-sm">
+                <a href="#publications" data-route="publications" class="inline-flex items-center gap-1.5 font-medium text-sky-700 hover:text-sky-800 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded transition-colors">
+                  Browse Publications &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ==================== PAGE 2: ABOUT ME ==================== -->
+        <section id="view-about" class="page-view hidden space-y-8">
+          <div class="border-b border-slate-100 pb-6">
+            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">About Me</h1>
+          </div>
+
+          <div class="space-y-4 text-slate-600 leading-relaxed text-sm sm:text-base">
+            <h2 class="text-xl font-bold text-slate-900 tracking-tight">Education</h2>
+            <!-- <p>
+              Hello! I am Y. Liang, currently based in Toronto, Canada. 
+            </p> -->
+            <p>
+I received my BMath (Applied Math, Pure Math, Combinatorics & Optimization) from the University of Waterloo, my MSc Financial Mathematics and MSc Computer Science from McMaster University.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-slate-600 leading-relaxed text-sm sm:text-base">
+<h2 class="text-xl font-bold text-slate-900 tracking-tight">Personal</h2>
 Prior to starting my PhD studies, I worked in the finance industry for 5+ years in the quantitative research and development area, specializing in large-scale monte carlo simulation engines.
-</p>
+<br>
+<br>
+I did my junior high and high school in Winnipeg, where I still have fond memories of skating on the frozen Red River.
+          </div>
 
-</td>
-</tr>
-</tbody>
-</table>
+        </section>
 
+        <!-- ==================== PAGE 3: PUBLICATIONS ==================== -->
+        <section id="view-publications" class="page-view hidden space-y-6">
+          <div class="border-b border-slate-100 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Publications</h1>
+              <p class="text-slate-500 text-sm mt-1">Peer-reviewed conference, journal, and workshop articles.</p>
+            </div>
+            <!-- <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-sm self-start sm:self-auto">
+              2024 – 2026
+            </span> -->
+          </div>
+
+          <div class="space-y-4">
+            <!-- Paper 1 -->
+            <article class="p-5 rounded border border-slate-200/80 hover:border-sky-300 transition-colors bg-white space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-sm bg-sky-100 text-sky-800 font-semibold">CCS 2026</span>
+                <span class="text-slate-400">November 2026</span>
+                <span class="text-[11px] font-medium px-1.5 py-0.5 rounded-sm bg-slate-200 text-slate-700">Conference</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+                Function Privatization in the Local Model
+              </h2>
+              <p class="text-sm text-slate-600">
+                <span class="font-medium text-slate-800 underline decoration-sky-300">Y. Liang</span>, T. Shu, and K. Yi
+              </p>
+              <div class="pt-1 flex flex-wrap items-center gap-2 text-xs font-medium">
+                <button onclick="toggleAbstract('abs-1')" class="px-3 py-1.5 rounded-sm bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition-colors cursor-pointer">
+                  Toggle Abstract
+                </button>
+                <a href="https://arxiv.org/abs/2607.27164" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-50 hover:bg-sky-100 text-sky-700 transition-colors">pdf</a>
+              </div>
+              <div id="abs-1" class="hidden pt-2 mt-2 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+                We study the problem of privately releasing functions, with a particular focus on curves, which are images of continuous functions on some finite interval. Many types of data exist naturally as curves, such as trajectory data or 1D density curves. We shall primarily be interested in the local model setting, where the function to be privatized captures data belonging to one individual, which is the more challenging setting with limited prior work.
+Under the standard notion of local differential privacy (DP), any two arbitrarily different functions are required to be made indistinguishable by privatization, which is too strong to allow meaningful utility; we thus work with a generalized notion of DP known as Geo-Privacy (GP), which allows functions far apart to be distinguished more easily while providing strong protection for near functions. To demonstrate the effectiveness of our framework, we provide experimental evaluation on several datasets.
+              </div>
+            </article>
+
+            <!-- Paper 2 -->
+                     <article class="p-5 rounded border border-slate-200/80 hover:border-sky-300 transition-colors bg-white space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-sm bg-sky-100 text-sky-800 font-semibold">CCS 2024</span>
+                <span class="text-slate-400">October 2024</span>
+                <span class="text-[11px] font-medium px-1.5 py-0.5 rounded-sm bg-slate-200 text-slate-700">Conference</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+                Smooth Sensitivity for Geo-privacy
+              </h2>
+              <p class="text-sm text-slate-600">
+                <span class="font-medium text-slate-800 underline decoration-sky-300">Y. Liang</span> and K. Yi
+              </p>
+              <div class="pt-1 flex flex-wrap items-center gap-2 text-xs font-medium">
+                <button onclick="toggleAbstract('abs-2')" class="px-3 py-1.5 rounded-sm bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition-colors cursor-pointer">
+                  Toggle Abstract
+                </button>
+                <a href="https://arxiv.org/abs/2405.06307" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-50 hover:bg-sky-100 text-sky-700 transition-colors">pdf</a>
+                  <a href="https://github.com/hkustDB/SmoothGP" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-50 hover:bg-sky-100 text-sky-700 transition-colors">
+                  code
+                </a>
+              </div>
+              <div id="abs-2" class="hidden mt-3 pt-3 border-t border-slate-200 text-xs text-slate-600 leading-relaxed">
+Suppose each user $i$ holds a private value $x_i$ in some metric space $(U,\text{dist})$, and an untrusted data analyst wishes to compute $\sum_i f(x_i)$ for some function $f:U\rightarrow \mathbb{R}$ by asking each user to send in a privatized $f(x_i)$. This is a fundamental problem in privacy-preserving population analytics, and the local model of differential privacy (LDP) is the predominant model under which the problem has been studied. However, LDP requires any two different $x_i,x'_i$ to be $\varepsilon$-distinguishable, which can be overly strong for geometric/numerical data. On the other hand, Geo-Privacy (GP) stipulates that the level of distinguishability be proportional to $\text{dist}(x_i,x'_i)$, providing an attractive alternative notion of personal data privacy in a metric space. However, existing GP mechanisms for this problem, which add a uniform noise to either $x_i$ or $f(x_i)$, are not satisfactory. In this paper, we generalize the smooth sensitivity framework from Differential Privacy to Geo-Privacy, which allows us to add noise tailored to the hardness of the given instance. We provide definitions, mechanisms, and a generic procedure for computing the smooth sensitivity under GP equipped with a general metric. Then we present three applications: one-way and two-way threshold functions, and Gaussian kernel density estimation, to demonstrate the applicability and utility of our smooth sensitivity framework.
+              </div>
+            </article>
+
+            <!-- Paper 3 -->
+                    <article class="p-5 rounded border border-slate-200/80 hover:border-sky-300 transition-colors bg-white space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-sm bg-sky-100 text-sky-800 font-semibold">CCS 2023</span>
+                <span class="text-slate-400">November 2023</span>
+                <span class="text-[11px] font-medium px-1.5 py-0.5 rounded-sm bg-slate-200 text-slate-700">Conference</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+                Concentrated Geo-privacy
+              </h2>
+              <p class="text-sm text-slate-600">
+                <span class="font-medium text-slate-800 underline decoration-sky-300">Y. Liang</span> and K. Yi
+              </p>
+              <div class="pt-1 flex flex-wrap items-center gap-2 text-xs font-medium">
+                <button onclick="toggleAbstract('abs-3')" class="px-3 py-1.5 rounded-sm bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition-colors cursor-pointer">
+                  Toggle Abstract
+                </button>
+                <a href="https://arxiv.org/abs/2305.19756" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-50 hover:bg-sky-100 text-sky-700 transition-colors">pdf</a>
+                <a href="https://github.com/hkustDB/ConcentratedGeoPrivacy" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-50 hover:bg-sky-100 text-sky-700 transition-colors">
+                  code
+                </a>
+              </div>
+              <div id="abs-3" class="hidden pt-2 mt-2 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+                This paper proposes concentrated geo-privacy (CGP), a privacy notion that can be considered as the counterpart of concentrated differential privacy (CDP) for geometric data. Compared with the previous notion of geo-privacy [ABCP13, CABP13], which is the counterpart of standard differential privacy, CGP offers many benefits including simplicity of the mechanism, lower noise scale in high dimensions, and better composability known as advanced composition. The last one is the most important, as it allows us to design complex mechanisms using smaller building blocks while achieving better utilities. To complement this result, we show that the previous notion of geo-privacy inherently does not admit advanced composition even using its approximate version. Next, we study three problems on private geometric data: the identity query, k nearest neighbors, and convex hulls. While the first problem has been previously studied, we give the first mechanisms for the latter two under geo-privacy. For all three problems, composability is essential in obtaining good utility guarantees on the privatized query answer.
+              </div>
+            </article>
+
+                     <article class="p-5 rounded border border-slate-200/80 hover:border-sky-300 transition-colors bg-white space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-sm bg-sky-100 text-sky-800 font-semibold">NeurIPS 2022</span>
+                <span class="text-slate-400">December 2022</span>
+                <span class="text-[11px] font-medium px-1.5 py-0.5 rounded-sm bg-slate-200 text-slate-700">Conference</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+                Differentially Private Covariance Revisited
+              </h2>
+              <p class="text-sm text-slate-600">
+                W. Dong, <span class="font-medium text-slate-800 underline decoration-sky-300">Y. Liang</span> and K. Yi
+              </p>
+              <div class="pt-1 flex flex-wrap items-center gap-2 text-xs font-medium">
+                <button onclick="toggleAbstract('abs-4')" class="px-3 py-1.5 rounded-sm bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition-colors cursor-pointer">
+                  Toggle Abstract
+                </button>
+                <a href="https://arxiv.org/abs/2205.14324" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-50 hover:bg-sky-100 text-sky-700 transition-colors">pdf</a>
+                <a href="https://github.com/hkustDB/PrivateCovariance" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-50 hover:bg-sky-100 text-sky-700 transition-colors">
+                  code
+                </a>
+                <a href="https://neurips.cc/virtual/2022/poster/54672" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-50 hover:bg-sky-100 text-sky-700 transition-colors">
+                  video
+                </a>
+              </div>
+              <div id="abs-4" class="hidden pt-2 mt-2 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+In this paper, we present two new algorithms for covariance estimation under concentrated differential privacy (zCDP). The first algorithm achieves a Frobenius error of $\tilde{O}(d^{1/4}\sqrt{\text{tr}}/\sqrt{n}+\sqrt{d}/n)$, where $\text{tr}$ is the trace of the covariance matrix. By taking $\text{tr}=1$, this also implies a worst-case error bound of $\tilde{O}(d^{1/4}/\sqrt{n})$, which improves the standard Gaussian mechanism's $\tilde{O}(d/n)$ for the regime $d>\tilde{\Omega}(n^{2/3})$. Our second algorithm offers a tail-sensitive bound that could be much better on skewed data. The corresponding algorithms are also simple and efficient. Experimental results show that they offer significant improvements over prior work.
+              </div>
+            </article>
+                     <article class="p-5 rounded border border-slate-200/80 hover:border-sky-300 transition-colors bg-white space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-sm bg-sky-100 text-sky-800 font-semibold">NeurIPS 2021</span>
+                <span class="text-slate-400">December 2021</span>
+                <span class="text-[11px] font-medium px-1.5 py-0.5 rounded-sm bg-slate-200 text-slate-700">Conference</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+                Instance-optimal Mean Estimation Under Differential Privacy
+              </h2>
+              <p class="text-sm text-slate-600">
+                Z. Huang, <span class="font-medium text-slate-800 underline decoration-sky-300">Y. Liang</span> and K. Yi
+              </p>
+              <div class="pt-1 flex flex-wrap items-center gap-2 text-xs font-medium">
+                <button onclick="toggleAbstract('abs-5')" class="px-3 py-1.5 rounded-sm bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition-colors cursor-pointer">
+                  Toggle Abstract
+                </button>
+                <a href="https://arxiv.org/abs/2106.00463" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-50 hover:bg-sky-100 text-sky-700 transition-colors">pdf</a>
+                <a href="https://github.com/hkustDB/PrivateMean" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-50 hover:bg-sky-100 text-sky-700 transition-colors">
+                  code
+                </a>
+              </div>
+              <div id="abs-5" class="hidden pt-2 mt-2 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+                Mean estimation under differential privacy is a fundamental problem, but worst-case optimal mechanisms do not offer meaningful utility guarantees in practice when the global sensitivity is very large. Instead, various heuristics have been proposed to reduce the error on real-world data that do not resemble the worst-case instance. This paper takes a principled approach, yielding a mechanism that is instance-optimal in a strong sense. In addition to its theoretical optimality, the mechanism is also simple and practical, and adapts to a variety of data characteristics without the need of parameter tuning. It easily extends to the local and shuffle model as well.
+              </div>
+            </article>
+            <article class="p-5 rounded border border-slate-200/80 hover:border-sky-300 transition-colors bg-white space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-sm bg-sky-100 text-sky-800 font-semibold">AAAI 2021 RSEML</span>
+                <span class="text-slate-400">February 2021</span>
+                <span class="text-[11px] font-medium px-1.5 py-0.5 rounded-sm bg-slate-200 text-slate-700">Workshop</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+                Towards Robust Deep Learning with Ensemble Networks and Noisy Layers
+              </h2>
+              <p class="text-sm text-slate-600">
+                <span class="font-medium text-slate-800 underline decoration-sky-300">Y. Liang</span> and R. Samavi
+              </p>
+              <div class="pt-1 flex flex-wrap items-center gap-2 text-xs font-medium">
+                <button onclick="toggleAbstract('abs-6')" class="px-3 py-1.5 rounded-sm bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition-colors cursor-pointer">
+                  Toggle Abstract
+                </button>
+                <a href="https://arxiv.org/abs/2007.01507" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-50 hover:bg-sky-100 text-sky-700 transition-colors">pdf</a>
+              </div>
+              <div id="abs-6" class="hidden pt-2 mt-2 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+  In this paper we provide an approach for deep learning that protects against adversarial examples in image classification-type networks. The approach relies on two mechanisms:1) a mechanism that increases robustness at the expense of accuracy, and, 2) a mechanism that improves accuracy but does not always increase robustness. We show that an approach combining the two mechanisms can provide protection against adversarial examples while retaining accuracy. We formulate potential attacks on our approach with experimental results to demonstrate its effectiveness. We also provide a robustness guarantee for our approach along with an interpretation for the guarantee.
+              </div>
+            </article>
+            <article class="p-5 rounded border border-slate-200/80 hover:border-sky-300 transition-colors bg-white space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-sm bg-sky-100 text-sky-800 font-semibold">Computers & Security</span>
+                <span class="text-slate-400">February 2020</span>
+                <span class="text-[11px] font-medium px-1.5 py-0.5 rounded-sm bg-slate-200 text-slate-700">Journal</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+               Optimization-based Anonymity Algorithms
+              </h2>
+              <p class="text-sm text-slate-600">
+                <span class="font-medium text-slate-800 underline decoration-sky-300">Y. Liang</span> and R. Samavi
+              </p>
+              <div class="pt-1 flex flex-wrap items-center gap-2 text-xs font-medium">
+                <button onclick="toggleAbstract('abs-7')" class="px-3 py-1.5 rounded-sm bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition-colors cursor-pointer">
+                  Toggle Abstract
+                </button>
+                <a href="https://www.sciencedirect.com/science/article/pii/S0167404820300377" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-sm bg-sky-50 hover:bg-sky-100 text-sky-700 transition-colors">pdf</a>
+              </div>
+              <div id="abs-7" class="hidden pt-2 mt-2 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+In this paper we present a formulation of k-anonymity as a mathematical optimization problem. In solving this formulated problem, k-anonymity is achieved while maximizing the utility of the resulting dataset. Our formulation has the advantage of incorporating different weights for attributes in order to achieve customized utility to suit different research purposes. The resulting formulation is a Mixed Integer Linear Program (MILP), which is NP-complete in general. Recognizing the complexity of the problem, we propose two practical algorithms which can provide near-optimal utility. Our experimental evaluation confirms that our algorithms are scalable when used for datasets containing large numbers of records.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 4: CONTACT ==================== -->
+        <section id="view-contact" class="page-view hidden space-y-8">
+          <div class="border-b border-slate-100 pb-6">
+            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Contact</h1>
+            <p class="text-slate-500 text-sm mt-1">Feel free to drop me an email regarding anything.</p>
+            <p class="text-slate-500 text-sm mt-1">
+    If you have tried reaching me at an older address in the past, please see the status of my previous accounts below.
+  </p>
+          </div>
+          <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 marker:text-sky-500">
+<li>
+<span class="font-mono text-slate-800">ytl.[lastname]@utoronto.ca</span>
+<span class="text-[11px] font-medium px-1.5 py-0.5 ml-1.5 rounded-sm bg-emerald-100 text-emerald-800">active</span>
+<!-- <span class="block text-xs text-slate-500"> </span> -->
+</li>
+<li>
+<span class="font-mono text-slate-800">y.[lastname]@cs.toronto.edu</span>
+<span class="text-[11px] font-medium px-1.5 py-0.5 ml-1.5 rounded-sm bg-emerald-100 text-emerald-800">active</span>
+<!-- <span class="block text-xs text-slate-500"> </span> -->
+</li>
+<li>
+<span class="font-mono text-slate-800">[firstname].[lastname]@connect.ust.hk</span>
+<span class="text-[11px] font-medium px-1.5 py-0.5 ml-1.5 rounded-sm bg-emerald-100 text-emerald-800">active</span>
+<!-- <span class="block text-xs text-slate-500"> </span> -->
+</li>
+<li>
+<span class="font-mono text-slate-800">[firstname].[lastname]@uwaterloo.ca</span>
+<span class="text-[11px] font-medium px-1.5 py-0.5 ml-1.5 rounded-sm bg-emerald-100 text-emerald-800">active</span>
+<span class="block text-xs text-slate-500">Forwards to personal email.</span>
+</li>
+<li>
+<span class="font-mono text-slate-800">y[lastname]bs@cse.ust.hk</span>
+<span class="text-[11px] font-medium px-1.5 py-0.5 ml-1.5 rounded-sm bg-slate-200 text-slate-700">inactive</span>
+<span class="block text-xs text-slate-500">Not working since Sept. 2025, may or may not forward to personal email.</span>
+</li>
+<li>
+<span class="font-mono text-slate-800">[lastname]y42@mcmaster.ca</span>
+<span class="text-[11px] font-medium px-1.5 py-0.5 ml-1.5 rounded-sm bg-slate-200 text-slate-700">inactive</span>
+<span class="block text-xs text-slate-500">Active only from Sept. 2013 to early 2015, then from Jan. 2018 to early 2021.</span>
+</li>
+</ul>
+          
+          <!-- </div> -->
+        </section>
+
+      </div>
+
+      <!-- Subtle Footer anchored at bottom of the white content strip -->
+      <footer class="mt-12 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <span>&copy; 2026 Y. Liang. All rights reserved.</span>
+        <span>Updated November 2026</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Non-blocking Toast Notification (replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded shadow-lg">
+    Notification
+  </div>
+
+  <!-- Modern Client-Side Routing & Interactive Script -->
+  <script>
+    (function () {
+      const validRoutes = ['main', 'about', 'publications', 'contact'];
+      const pageTitles = {
+        main: 'Y. Liang — Main',
+        about: 'Y. Liang — About Me',
+        publications: 'Y. Liang — Publications',
+        contact: 'Y. Liang — Contact'
+      };
+
+      const navLinks = document.querySelectorAll('.nav-link');
+      const views = document.querySelectorAll('.page-view');
+      const contentStrip = document.getElementById('content-strip');
+
+      /**
+       * Resolves current hash into a valid route key
+       */
+      function getRouteFromHash() {
+        const raw = window.location.hash.replace('#', '').toLowerCase().trim();
+        return validRoutes.includes(raw) ? raw : 'main';
+      }
+
+      /**
+       * Switches visible page view and updates active navigation tab styling
+       */
+      function renderRoute(route, animate = true) {
+        const targetRoute = validRoutes.includes(route) ? route : 'main';
+
+        // Update active state on menu ribbon buttons
+        navLinks.forEach((link) => {
+          const isActive = link.dataset.route === targetRoute;
+          if (isActive) {
+            link.classList.add('bg-sky-100', 'text-sky-900', 'shadow-xs');
+            link.classList.remove('text-slate-600', 'hover:bg-slate-100', 'hover:text-slate-900');
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.classList.remove('bg-sky-100', 'text-sky-900', 'shadow-xs');
+            link.classList.add('text-slate-600', 'hover:bg-slate-100', 'hover:text-slate-900');
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        // Smooth transition effect when switching pages
+        const switchContent = () => {
+          views.forEach((view) => {
+            if (view.id === `view-${targetRoute}`) {
+              view.classList.remove('hidden');
+            } else {
+              view.classList.add('hidden');
+            }
+          });
+          document.title = pageTitles[targetRoute] || 'Personal Webpage';
+        };
+
+        if (animate) {
+          contentStrip.style.opacity = '0.35';
+          setTimeout(() => {
+            switchContent();
+            contentStrip.style.opacity = '1';
+          }, 110);
+        } else {
+          switchContent();
+        }
+      }
+
+      /**
+       * Navigate programmatically and update URL hash/history
+       */
+      function navigateTo(route) {
+        const targetRoute = validRoutes.includes(route) ? route : 'main';
+        if (window.location.hash !== `#${targetRoute}`) {
+          history.pushState(null, '', `#${targetRoute}`);
+        }
+        renderRoute(targetRoute, true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Attach click handlers to all route triggers
+      document.querySelectorAll('[data-route]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigateTo(el.dataset.route);
+        });
+      });
+
+      // Handle browser Back/Forward buttons
+      window.addEventListener('hashchange', () => {
+        renderRoute(getRouteFromHash(), true);
+      });
+
+      // Initial page render on load
+      window.addEventListener('DOMContentLoaded', () => {
+        renderRoute(getRouteFromHash(), false);
+      });
+    })();
+
+    /**
+     * Toggle visibility of publication abstracts
+     */
+    function toggleAbstract(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('hidden');
+      }
+    }
+
+    /**
+     * Display a temporary toast notification
+     */
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+  </script>
 </body>
 </html>
